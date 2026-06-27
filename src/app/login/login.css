@@ -1,0 +1,32 @@
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f7fb;
+}
+
+.login-card {
+  width: 420px;
+  padding: 35px;
+  text-align: center;
+}
+
+.logo {
+  width: 120px;
+  margin: auto;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.full-width {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0;
+}

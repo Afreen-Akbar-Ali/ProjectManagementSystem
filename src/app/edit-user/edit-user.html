@@ -1,0 +1,39 @@
+<h2>Edit User</h2>
+
+<br>
+
+<label>Full Name</label>
+<br>
+<input type="text"
+       [(ngModel)]="fullName">
+
+<br>
+<br>
+
+<label>Email</label>
+<br>
+<input type="email"
+       [(ngModel)]="email">
+
+<br>
+<br>
+
+<label>Username</label>
+<br>
+<input type="text"
+       [(ngModel)]="username">
+
+<br>
+<br>
+
+<label>Password</label>
+<br>
+<input type="password"
+       [(ngModel)]="password">
+
+<br>
+<br>
+
+<button (click)="updateUser()">
+  Update User
+</button>

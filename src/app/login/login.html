@@ -1,0 +1,39 @@
+<div class="login-container">
+
+  <mat-card class="login-card">
+
+    <img src="assets/sca.jpg" class="logo">
+
+    <h2>SC-14 National Plastics Factory</h2>
+
+    <p>Sign in to continue</p>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput [(ngModel)]="email">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" [(ngModel)]="password">
+    </mat-form-field>
+
+    <div class="options">
+      <mat-checkbox>Remember me</mat-checkbox>
+
+      <a routerLink="/forgot-password">
+        Forgot Password?
+      </a>
+    </div>
+
+    <button mat-raised-button color="primary"
+            class="full-width"
+            (click)="login()">
+
+      Sign In
+
+    </button>
+
+  </mat-card>
+
+</div>
