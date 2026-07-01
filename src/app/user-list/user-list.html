@@ -1,52 +1,154 @@
-<h2>Users List</h2>
+<h1 class="page-title">
 
-<p>Total Users: {{ users.length }}</p>
+  👥 Employee Management
 
-<button routerLink="/add-user">
-  Add User
-</button>
+</h1>
 
-<br>
-<br>
+<p class="subtitle">
 
-<table border="1">
+  Manage all employees in the organization
 
-  <thead>
+</p>
 
-    <tr>
-      <th>ID</th>
-      <th>Full Name</th>
-      <th>Email</th>
-      <th>Username</th>
-      <th>Actions</th>
-    </tr>
+<div class="top-section">
 
-  </thead>
+  <div class="total-card">
 
-  <tbody>
+    <h3>Total Employees</h3>
 
-    <tr *ngFor="let user of users">
+    <h1>{{users.length}}</h1>
 
-      <td>{{ user.userId }}</td>
-      <td>{{ user.fullName }}</td>
-      <td>{{ user.email }}</td>
-      <td>{{ user.username }}</td>
+  </div>
 
-      <td>
+  <button class="add-btn" routerLink="/add-user">
 
-        <button [routerLink]="['/edit-user', user.userId]">
-          Edit
-        </button>
+    ➕ Add Employee
 
-        <button style="margin-left:10px"
-                (click)="deleteUser(user.userId)">
-          Delete
-        </button>
+  </button>
 
-      </td>
+</div>
 
-    </tr>
+<div class="table-card">
 
-  </tbody>
+  <table>
 
-</table>
+    <thead>
+
+      <tr>
+
+        <th>ID</th>
+        <th>Employee</th>
+        <th>Email</th>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Actions</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let user of users">
+
+        <td>{{user.userId}}</td>
+
+        <td>
+
+          <div class="employee">
+
+            <div class="avatar">
+
+              {{user.fullName.charAt(0)}}
+
+            </div>
+
+            <div>
+
+              <b>{{user.fullName}}</b>
+
+            </div>
+
+          </div>
+
+        </td>
+
+        <td>{{user.email}}</td>
+
+        <td>{{user.username}}</td>
+
+        <td>
+
+          <span class="badge admin"
+                *ngIf="user.role=='Admin'">
+
+            👨‍💼 Admin
+
+          </span>
+
+          <span class="badge employee-badge"
+                *ngIf="user.role=='Employee'">
+
+            👷 Employee
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <span class="status active"
+                *ngIf="user.isActive">
+
+            🟢 Active
+
+          </span>
+
+          <span class="status inactive"
+                *ngIf="!user.isActive">
+
+            🔴 Inactive
+
+          </span>
+
+        </td>
+
+        <td class="action-cell">
+
+          <details class="action-menu">
+
+            <summary title="Actions">
+
+              ⋮
+
+            </summary>
+
+            <div class="menu">
+
+              <a [routerLink]="['/edit-user', user.userId]">
+
+                ✏️ Edit
+
+              </a>
+
+              <button type="button"
+                      (click)="deleteUser(user.userId)">
+
+                🗑 Delete
+
+              </button>
+
+            </div>
+
+          </details>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

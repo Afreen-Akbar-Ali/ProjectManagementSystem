@@ -2,22 +2,32 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-edit-user',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterModule
+  ],
   templateUrl: './edit-user.html',
   styleUrls: ['./edit-user.css']
 })
 export class EditUser implements OnInit {
 
-  userId = 0;
-  fullName = '';
-  email = '';
-  username = '';
-  password = '';
+  id = 0;
+
+  user: any = {
+    userId: 0,
+    fullName: '',
+    email: '',
+    username: '',
+    password: '',
+    role: 'Employee',
+    isActive: true
+  };
 
   constructor(
     private http: HttpClient,
@@ -27,55 +37,57 @@ export class EditUser implements OnInit {
 
   ngOnInit(): void {
 
-    this.userId = Number(this.route.snapshot.paramMap.get('id'));
+    this.id = Number(
+      this.route.snapshot.paramMap.get('id')
+    );
 
-    this.http.get<any>(`http://localhost:5190/api/Users/${this.userId}`)
-      .subscribe({
-        next: (data) => {
+    this.http.get<any>(
+      `http://localhost:5190/api/Users/${this.id}`
+    ).subscribe({
 
-          this.fullName = data.fullName;
-          this.email = data.email;
-          this.username = data.username;
-          this.password = data.password;
+      next: (data) => {
 
-        },
-        error: (err) => {
+        this.user = data;
 
-          console.log(err);
-          alert('User not found');
-          this.router.navigate(['/users']);
+      },
 
-        }
-      });
+      error: (err) => {
+
+        console.log(err);
+        alert("Unable to load employee.");
+
+      }
+
+    });
 
   }
 
-  updateUser(): void {
+  updateUser() {
 
-    const user = {
-      userId: this.userId,
-      fullName: this.fullName,
-      email: this.email,
-      username: this.username,
-      password: this.password
-    };
+    this.http.put(
 
-    this.http.put(`http://localhost:5190/api/Users/${this.userId}`, user)
-      .subscribe({
-        next: () => {
+      `http://localhost:5190/api/Users/${this.id}`,
+      this.user
 
-          alert('User Updated Successfully');
+    ).subscribe({
 
-          this.router.navigate(['/users']);
+      next: () => {
 
-        },
-        error: (err) => {
+        alert("Employee Updated Successfully");
 
-          console.log(err);
-          alert('Update Failed');
+        this.router.navigate(['/users']);
 
-        }
-      });
+      },
+
+      error: (err) => {
+
+        console.log(err);
+
+        alert("Update Failed");
+
+      }
+
+    });
 
   }
 

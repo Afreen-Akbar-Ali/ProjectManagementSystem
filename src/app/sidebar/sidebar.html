@@ -2,21 +2,29 @@
 
   <mat-sidenav mode="side" opened class="sidebar">
 
+    <!-- Logo -->
+
     <div class="logo">
 
       <img src="sca.jpg" class="logo-img">
 
       <div class="company">
 
-        SC-14
+        <h2>SCASYS</h2>
 
-        <small>National Plastics Factory</small>
+        <small>Idea Meets Technology</small>
 
       </div>
 
     </div>
 
-    <a mat-button routerLink="/dashboard" routerLinkActive="active">
+    <hr>
+
+    <!-- Navigation -->
+
+    <a mat-button
+       routerLink="/dashboard"
+       routerLinkActive="active">
 
       <mat-icon>dashboard</mat-icon>
 
@@ -24,15 +32,19 @@
 
     </a>
 
-    <a mat-button routerLink="/users" routerLinkActive="active">
+    <a mat-button
+       routerLink="/users"
+       routerLinkActive="active">
 
-      <mat-icon>group</mat-icon>
+      <mat-icon>groups</mat-icon>
 
-      Users
+      Employees
 
     </a>
 
-    <a mat-button routerLink="/projects" routerLinkActive="active">
+    <a mat-button
+       routerLink="/projects"
+       routerLinkActive="active">
 
       <mat-icon>folder</mat-icon>
 
@@ -40,13 +52,33 @@
 
     </a>
 
-    <a mat-button routerLink="/tasks" routerLinkActive="active">
+    <a mat-button
+       routerLink="/tasks"
+       routerLinkActive="active">
 
-      <mat-icon>task</mat-icon>
+      <mat-icon>task_alt</mat-icon>
 
       Tasks
 
     </a>
+
+    <a mat-button
+       routerLink="/reports"
+       routerLinkActive="active">
+
+      <mat-icon>analytics</mat-icon>
+
+      Reports
+
+    </a>
+
+    
+
+    <div class="bottom">
+
+      <small>SCASYS © 2026</small>
+
+    </div>
 
   </mat-sidenav>
 

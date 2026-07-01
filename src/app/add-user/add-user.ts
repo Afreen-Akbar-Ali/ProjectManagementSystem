@@ -17,6 +17,10 @@ export class AddUser {
   email = '';
   username = '';
   password = '';
+
+  role = 'Employee';
+  isActive = true;
+
   message = '';
 
   constructor(
@@ -26,25 +30,49 @@ export class AddUser {
 
   saveUser() {
 
+    if (
+      !this.fullName ||
+      !this.email ||
+      !this.username ||
+      !this.password
+    ) {
+      alert("Please fill all fields.");
+      return;
+    }
+
     const user = {
+
       fullName: this.fullName,
       email: this.email,
       username: this.username,
-      password: this.password
+      password: this.password,
+
+      role: this.role,
+      isActive: this.isActive
+
     };
 
     this.http.post(
       'http://localhost:5190/api/Users',
       user
     ).subscribe({
+
       next: () => {
-        alert('User Added Successfully');
+
+        alert("Employee Added Successfully");
+
         this.router.navigate(['/users']);
+
       },
+
       error: (err) => {
+
         console.log(err);
-        this.message = 'Unable to add user';
+
+        alert("Unable to add employee");
+
       }
+
     });
 
   }

@@ -23,49 +23,54 @@ export class UserListComponent implements OnInit {
     this.loadUsers();
   }
 
-  loadUsers(): void {
+  loadUsers() {
 
-    this.http.get<any[]>('http://localhost:5190/api/Users')
-      .subscribe({
-        next: (data) => {
+    this.http.get<any[]>(
+      'http://localhost:5190/api/Users'
+    ).subscribe({
 
-          console.log("API Data:", data);
+      next: (data) => {
 
-          this.users = data;
+        this.users = data;
 
-          this.cdr.detectChanges();
+        this.cdr.detectChanges();
 
-          console.log("Users Array:", this.users);
+      },
 
-        },
-        error: (err) => {
-          console.error(err);
-        }
-      });
+      error: (err) => {
+
+        console.log(err);
+
+      }
+
+    });
 
   }
 
-  deleteUser(id: number): void {
+  deleteUser(id: number) {
 
-    if (!confirm('Delete this user?')) {
+    if (!confirm("Delete this employee?"))
       return;
-    }
 
-    this.http.delete(`http://localhost:5190/api/Users/${id}`)
-      .subscribe({
-        next: () => {
+    this.http.delete(
+      `http://localhost:5190/api/Users/${id}`
+    ).subscribe({
 
-          alert("Deleted Successfully");
+      next: () => {
 
-          this.users = this.users.filter(x => x.userId !== id);
+        alert("Employee Deleted Successfully");
 
-          this.cdr.detectChanges();
+        this.loadUsers();
 
-        },
-        error: (err) => {
-          console.error(err);
-        }
-      });
+      },
+
+      error: (err) => {
+
+        console.log(err);
+
+      }
+
+    });
 
   }
 
